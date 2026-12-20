@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini Flashcards</title>
-<style>body{font:1.1rem system-ui;background:#eef2ff;color:#202a48;margin:0;padding:2rem}main{max-width:32rem;margin:auto;background:white;padding:2rem;border-radius:1rem}button{font:inherit;padding:.6rem 1rem;border:0;border-radius:.5rem;background:#394cb4;color:white;cursor:pointer}article{padding:1.5rem;background:#f1f4ff;border-radius:.6rem;margin:1rem 0}button:focus-visible{outline:3px solid #b65a00}</style>
-<main><h1>Mini Flashcards</h1><p id="count"></p><article><h2 id="question"></h2><p id="answer" hidden></p></article><button id="reveal">Voir la réponse</button> <button id="next">Carte suivante</button></main>
+<style>body{font:1.1rem system-ui;background:#eef2ff;color:#202a48;margin:0;padding:2rem}main{max-width:32rem;margin:auto;background:white;padding:2rem;border-radius:1rem}button{font:inherit;padding:.6rem 1rem;border:0;border-radius:.5rem;background:#394cb4;color:white;cursor:pointer}article{padding:1.5rem;background:#f1f4ff;border-radius:.6rem;margin:1rem 0}input{font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}label{display:block;margin:.5rem 0}button:focus-visible,input:focus-visible{outline:3px solid #b65a00}</style>
+<main><h1>Mini Flashcards</h1><p id="count"></p><article><h2 id="question"></h2><p id="answer" hidden></p></article><button id="reveal">Voir la réponse</button> <button id="next">Carte suivante</button> <button id="shuffle">Mélanger</button>
+<details><summary>Ajouter une carte</summary><form id="form"><label>Question <input id="q" required maxlength="160"></label><label>Réponse <input id="a" required maxlength="160"></label><button>Ajouter</button></form></details></main>
 <script>
-const cards = [['Capitale de la France ?','Paris'],['Combien font 7 × 8 ?','56'],['Symbole chimique de l’eau ?','H₂O']];
-let index=0;
-const el=id=>document.getElementById(id);
+const cards=[['Capitale de la France ?','Paris'],['Combien font 7 × 8 ?','56'],['Symbole chimique de l’eau ?','H₂O']];
+let index=0;const el=id=>document.getElementById(id);
 function show(){el('count').textContent='Carte '+(index+1)+' sur '+cards.length;el('question').textContent=cards[index][0];el('answer').textContent=cards[index][1];el('answer').hidden=true;el('reveal').textContent='Voir la réponse';}
 el('reveal').onclick=()=>{el('answer').hidden=!el('answer').hidden;el('reveal').textContent=el('answer').hidden?'Voir la réponse':'Masquer la réponse';};
-el('next').onclick=()=>{index=(index+1)%cards.length;show();};show();
+el('next').onclick=()=>{index=(index+1)%cards.length;show();};
+el('shuffle').onclick=()=>{for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}index=0;show();};
+el('form').onsubmit=e=>{e.preventDefault();const q=el('q').value.trim(),a=el('a').value.trim();if(!q||!a)return;cards.push([q,a]);index=cards.length-1;el('form').reset();show();};show();
 </script></html>
